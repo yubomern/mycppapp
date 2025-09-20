@@ -1,0 +1,568 @@
+[14:29:28:460] ===================> DEBUT DE TEST <======================================================
+
+[14:29:28:460] ===================> EZR-AVS27141 <=======================================================
+
+[14:29:28:460] ######## CONFIGURATION BDT #######################
+[14:29:28:470] conf_DEC_BNFT_Version                     : NFT_V1.4.1
+               conf_DEC_BNFT_Nombre_Antenne_2G           : 2
+               conf_DEC_BNFT_Nombre_Antenne_5G           : 2
+               conf_DEC_BNFT_Nombre_Antenne_BT           : 1
+               conf_DEC_BNFT_Nom_Produit                 : M253_2RK37
+               conf_DEC_BNFT_PROMPT_DUT                  : TT>
+               conf_DEC_BNFT_CMD_LECTURE_SN              : [FLASH_Read ALL\n {TimeOut:5}{Pass:PASSED}{Fail:FAILED}{PCB_CODE = %}{PCB_INDICE = %}{PCB_SN = %}]
+               conf_DEC_BNFT_CMD_LECTURE_VERSION         : [SagemTests_GetVersions{Pass:TT>}]
+               conf_DEC_BNFT_CMD_INITIALISATION          : [FLASH_Read ALL{Pass:TT>}]
+               conf_DEC_BNFT_CMD_FINALISATION            : [bt_mp_Exec 31{Pass:>}][quit{Pass:TT>}][FT_FUSE_ROOTCERT_HASH{Pass:TT>}]
+               conf_DEC_BNFT_CMD_Config_Wifi_2G          : [rtwpriv wlan0 mp_start{TimeOut:2}{Pass:mp_start ok}][rtwpriv wlan0 mp_setrfpath 1{Pass:TT>}][rtwpriv wlan0 mp_pwrtrk 1{Pass:TT>}]
+               conf_DEC_BNFT_CMD_Config_Wifi_5G          : [rtwpriv wlan0 mp_start{Pass:mp_start ok}]
+               conf_DEC_BNFT_Config_BT                   : [rtwpriv wlan0 mp_start{Pass:TT>}][rtwpriv wlan0 mp_btc_path bt{Pass:TT>}][rtlbtmp{Pass:>}][enable uart:/dev/ttyS2{Pass:Success:0}{Pass:> > > enable}{TimeOut:10}]
+               conf_DEC_BNFT_CMD_ACTIVE_ANNT_2G          : [rtwpriv wlan0 mp_ctx stop;rtwpriv wlan0 mp_channel %d;rtwpriv wlan0 mp_bandwidth 40M=0;rtwpriv wlan0 mp_ant_tx %s;rtwpriv wlan0 mp_rate HTMCS0;rtwpriv wlan0 mp_txpower dbm=15;rtwpriv wlan0 mp_ctx pktinterval=100;rtwpriv wlan0 mp_ctx background,pkt;{Pass:TT>}]
+               conf_DEC_BNFT_CMD_ACTIVE_ANNT_5G          : [rtwpriv wlan0 mp_ctx stop;rtwpriv wlan0 mp_channel %d;rtwpriv wlan0 mp_bandwidth 40M=0;rtwpriv wlan0 mp_ant_tx %s;rtwpriv wlan0 mp_rate HTMCS0;rtwpriv wlan0 mp_txpower dbm=15;rtwpriv wlan0 mp_ctx pktinterval=100;rtwpriv wlan0 mp_ctx background,pkt;{Pass:TT>}]
+               conf_DEC_BNFT_CMD_ACTIVE_ANNT_BT          : [bt_mp_SetParam 1,0x00;2,0x00;3,0x07;4,0x00;6,0x7F;7,0x00;11,0x0000009e8b33{Pass:>}][bt_mp_Exec 30{TimeOut:3}{Pass:>}]
+               conf_DEC_BNFT_CMD_TEST_IR                 : [evtest /dev/input/event4 &{Pass:TT>}]|[Input driver version is 1.0.1{Pass:TT>}]|[Input driver version is 1.0.1{Pass:TT>}]\r\n
+               conf_DEC_BNFT_CMD_TEST_BOUTTON1           : [bt_mp_Exec 31{Pass:>}][quit{Pass:>}][]|[FT_DetectSwitches DISABLE{Pass:PASSED}][FT_DetectSwitches ENABLE{Pass:140}]|[FT_DetectSwitches DISABLE{Pass:PASSED}]
+               conf_DEC_BNFT_CMD_ChipID                  : [CHIPSET_Read{Pass:PASSED}{Fail:FAILED}{ID = %}]
+               conf_DEC_BNFT_sSequenceCouleursTestLeds   : R|R
+               conf_DEC_BNFT_sCdeTTDebutFinTestLeds      : [FT_LED DISABLE ALL{Pass:PASSED}]\n
+               conf_DEC_BNFT_Delay_2G                    : 2
+               conf_DEC_BNFT_Delay_5G                    : 2
+               conf_DEC_BNFT_Delay_BT                    : 3
+               conf_DEC_BNFT_Nombre_Bouton               : 1
+               conf_DEC_BNFT_Nombre_LEDS                 : 2
+               conf_DEC_BNFT_Numero_Antennes_2G          : 0|1
+               conf_DEC_BNFT_Numero_Antennes_5G          : 0|1
+               conf_DEC_BNFT_Nombre_Retry_Bouton         : 3
+               conf_DEC_BNFT_FLAG_LECTURE_VERSION        : 1
+               conf_DEC_BNFT_FLAG_LECTURE_SN             : 1
+               conf_DEC_BNFT_FLAG_2G                     : 1
+               conf_DEC_BNFT_FLAG_5G                     : 1
+               conf_DEC_BNFT_FLAG_BT                     : 1
+               conf_DEC_BNFT_FLAG_INITIALISATION         : 1
+               conf_DEC_BNFT_FLAG_FINALISATION           : 1
+               conf_DEC_BNFT_FLAG_CMD_BRUTE              : 1
+               conf_DEC_GEN_iVitessePortComStb           : 921600
+               conf_DEC_BNFT_sRetourBoutonAttendu        : [SAGEMTESTS] switch 202 released
+               conf_DEC_BNFT_bFlagTestLeds               : 1
+               conf_DEC_BNFT_sCdeFeasaCaptureLED1TestLeds: [C{Pass:OK}]
+               conf_DEC_BNFT_sCdeFeasaCaptureLED2TestLeds: [capture{Pass:OK}]
+               conf_DEC_BNFT_sCdeFeasaGetRGBI01Leds      : [getrgbi01{Pass:OK}]
+               conf_DEC_BNFT_sCdeFeasaGetRGBI02Leds      : [getrgbi01{Pass:OK}]
+               conf_DEC_BNFT_sCdeFeasaGetXY01Leds        : [getxy01{Pass:OK}]
+               conf_DEC_BNFT_sCdeFeasaGetXY02Leds        : [getxy01{Pass:OK}]
+               conf_DEC_BNFT_sCdeTTActivationLed1        : [FT_LED ENABLE LED0{Pass:TT>}]
+               conf_DEC_BNFT_sCdeTTActivationLed2        : [FT_LED ENABLE LED1{Pass:TT>}]
+               conf_DEC_BNFT_bFlagTestLedRgbi            : 1
+               conf_DEC_BNFT_Test_tampon                 : 1
+               
+[14:29:28:470] poste_DEC_BNFT_Offset_Antennes_2G_S0_M253_2RK3733
+               poste_DEC_BNFT_Offset_Antennes_5G_S0_M253_2RK3732
+               poste_DEC_BNFT_Offset_Antennes_BT_S0_M253_2RK37
+[14:29:28:470] Pathloss 2GHz : 33|33|
+[14:29:28:470] Pathloss 5GHz : 32|32|
+[14:29:28:470] Pathloss BT : 23|
+[14:29:28:994] Demarrage Carte OK
+[14:29:28:994] ===================> Lecture Version TT <=================================================
+
+[14:29:29:004] ====> Lecture Version TT
+[14:29:29:004] SagemTests_GetVersions
+[14:29:29:508] SagemTests_GetVersions
+                           [SAGEMTESTS] SagemTests compiled : Aug 28 2025 at 15:43:22 
+                           [SAGEMTESTS] DEFCONFIG = sc_aml_s905x5_functional_defconfig
+                           [SAGEMTESTS] BUILDROOT_VERSION = 594f09f33da4878d81ac140297f77126a6f351d2
+                           [SAGEMTESTS] BRANCH = HEAD
+                           [SAGEMTESTS] BCHP_CHIP = 
+                           [SAGEMTESTS] PRODUCT = M253
+                           [SAGEMTESTS] PROFILE = USINE
+                           [SAGEMTESTS] PIC Version: Not Applicable
+                           [SAGEMTESTS] RF4CE Firmware Version: Not Applicable
+                           [SAGEMTESTS] SagemTest Version : TT_H_M253
+                           [SAGEMTESTS] => SagemTests_GetVersions - PASSED <= 
+                           TT>
+[14:29:29:508] 
+[14:29:29:518] Lecture Version TT OK
+[14:29:29:518] ===================> Lecture SN <=========================================================
+
+[14:29:29:518] ====> Lecture SN
+[14:29:29:528] FLASH_Read ALL
+                           
+[14:29:30:032] FLASH_Read ALL
+                           PCB_INDICE = C1
+                           PCB_CODE = 25413353-9
+                           PCB_SN = 12565260013344
+                           OUI = 00604C
+                           MANUFACTURER_ID = sagemcom
+                           HARDWARE_ID = 4247
+                           HARDWARE_REVISION = 00040F50
+                           HARDWARE_REVISION_PUB = 0F50
+                           USAGE_ID = 01
+                           COUNTRY_ID = 05
+                           [SAGEMTESTS] => FLASH_Read - PASSED
+[14:29:30:032] 
+[14:29:30:032] Lecture SN OK
+[14:29:30:032] ===================> AUTORISATION DE PASSAGE <============================================
+
+[14:29:30:042] ====> Vérif Autorisation Passage
+[14:29:30:042]  Autorisation de Passage 
+[14:29:30:042] Sn Cie: 12565260013344
+
+[14:29:30:042] --------> Appel Traça  : Récupération SFC Depuis Composant : Début <--------
+[14:29:30:162] --------> Appel Traça  : Récupération SFC Depuis Composant : Fin   <--------
+[14:29:30:162] SFC Trouvé pour ce SnCIE : 254133539CSC022525905852004
+
+[14:29:30:172] --------> Appel Traça  : Informations SFC : Début <--------
+[14:29:30:352] --------> Appel Traça  : Informations SFC : Fin   <--------
+[14:29:30:362] --------> Appel Traça  : Récupération SFC Depuis Composant : Début <--------
+[14:29:30:372] --------> Appel Traça  : Récupération SFC Depuis Composant : Fin   <--------
+[14:29:30:372] --------> Appel Traça  : SNPFIN - Start : Début <--------
+[14:29:30:662] --------> Appel Traça  : SNPFIN - Start : Fin   <--------
+[14:29:30:662] SFC PFIN : 254133539CSC022525905852004 - Déjà Existant
+
+[14:29:30:672] 
+[14:29:30:672] Autorisation de Passage OK
+[14:29:30:672] ===================> Initialisation <=====================================================
+
+[14:29:30:672] ====> Initialisation
+[14:29:30:672] FLASH_Read ALL
+[14:29:31:186] FLASH_Read ALL
+                           PCB_INDICE = C1
+                           PCB_CODE = 25413353-9
+                           PCB_SN = 12565260013344
+                           OUI = 00604C
+                           MANUFACTURER_ID = sagemcom
+                           HARDWARE_ID = 4247
+                           HARDWARE_REVISION = 00040F50
+                           HARDWARE_REVISION_PUB = 0F50
+                           USAGE_ID = 01
+                           COUNTRY_ID = 05
+                           [SAGEMTESTS] => FLASH_Read - PASSED <= 
+                           TT>
+[14:29:31:186] 
+[14:29:31:196] Initialisation OK
+[14:29:31:196] ===================> TEST LEDS <==========================================================
+
+[14:29:31:206] =====> TEST LEDS
+[14:29:31:206] FT_LED DISABLE ALL
+[14:29:31:719] FT_LED DISABLE ALL
+                           Info: No bianry pwm found
+                           Info: NO /sys/class/leds/.. pwm
+                           Failed to open No such file or directory : 
+                           Failed to open No such file or directory : 
+                           Failed to open No such file or directory : 
+                           Failed to open No such file or directory : 
+                           Failed to open No such file or directory : 
+                           Failed to open No such file or directory : 
+                           /SagemTests_rep//FT_CONTROLLER_LED: line 127: 1: not found
+                           [SAGEMTESTS] => FT_LED - PASSED
+[14:29:31:719] FT_LED ENABLE LED0
+[14:29:32:232] FT_LED ENABLE LED0
+                           Info: No bianry pwm found
+                           Info: NO /sys/class/leds/.. pwm
+                           TT>
+[14:29:32:232] C
+[14:29:34:241] getrgbi01
+[14:29:34:261] 051 12
+[14:29:34:281] 3 081 01970
+                           
+[14:29:35:232] getxy01
+[14:29:35:262] 0.3286 0.3371
+                           
+[14:29:36:232] FT_LED DISABLE ALL
+[14:29:36:745] FT_LED DISABLE ALL
+                           Info: No bianry pwm found
+                           Info: NO /sys/class/leds/.. pwm
+                           Failed to open No such file or directory : 
+                           Failed to open No such file or directory : 
+                           Failed to open No such file or directory : 
+                           Failed to open No such file or directory : 
+                           Failed to open No such file or directory : 
+                           Failed to open No such file or directory : 
+                           /SagemTests_rep//FT_CONTROLLER_LED: line 127: 1: not found
+                           [SAGEMTESTS] => FT_LED - PASSED
+[14:29:36:745] FT_LED ENABLE LED1
+[14:29:37:258] FT_LED ENABLE LED1
+                           Info: No bianry pwm found
+                           Info: NO /sys/class/leds/.. pwm
+                           TT>
+[14:29:37:258] capture
+[14:29:39:266] getrgbi01
+[14:29:39:286] 254 001 000 01082
+                           
+[14:29:40:267] getxy01
+[14:29:40:287] 0.7062
+[14:29:40:307]  0.2935
+                           
+[14:29:41:267] Test Led OK 
+
+[14:29:41:267] ===================> Configuration Wifi  2.4 Ghz <========================================
+
+[14:29:41:277] =====> Configuration Wifi  2.4 Ghz
+[14:29:41:277] rtwpriv wlan0 mp_start
+[14:29:41:781] rtwpriv wlan0 mp_start
+                           wlan0    mp_start:mp_start ok
+[14:29:41:781] rtwpriv wlan0 mp_setrfpath 1
+[14:29:42:295] rtwpriv wlan0 mp_setrfpath 1
+                           wlan0    mp_setrfpath:mp_setrfpath Main
+                           
+                           TT>
+[14:29:42:295] rtwpriv wlan0 mp_pwrtrk 1
+[14:29:42:808] rtwpriv wlan0 mp_pwrtrk 1
+                           wlan0    mp_pwrtrk:TSSI power tracking 1
+                           TT>
+[14:29:42:808] 
+[14:29:42:818] Configuration Wifi  2.4 Ghz OK
+[14:29:42:818] ===================> Récuparation Mesures Wifi 2.4 Ghz <==================================
+
+[14:29:42:818] =====> Récuparation Mesures Wifi 2.4 Ghz
+[14:29:42:828] rtwpriv wlan0 mp_ctx stop;rtwpriv wlan0 mp_channel 44;rtwpriv wlan0 mp_bandwidth 40M=0;rtwpriv wlan0 mp_ant_tx 0;rtwpriv wlan0 mp_rate HTMCS0;rtwpriv wlan0 mp_txpower dbm=15;rtwpriv wlan0 mp_ctx pktinterval=100;rtwpriv wlan0 mp_ctx background,pkt;
+[14:29:44:061] rtwpriv wlan0 mp_ctx stop;rtwpriv wlan0 mp_channel 44;rtwpriv wlan0 mp_bandw
+                           idth 40M=0;rtwpriv wlan0 mp_ant_tx 0;rtwpriv wlan0 mp_rate HTMCS0;rtwpriv wlan0 
+                           mp_txpower dbm=15;rtwpriv wlan0 mp_ctx pktinterval=100;rtwpriv wlan0 mp_ctx back
+                           ground,pkt;
+                           wlan0    mp_ctx:Error! Continuous-Tx is not on-going.
+                           wlan0    mp_channel:Change channel 1 to channel 44
+                           wlan0    mp_bandwidth:Change BW 0 to BW 0
+                           
+                           wlan0    mp_ant_tx:switch Tx antenna to 0
+                           
+                           wlan0    mp_rate:Set data rate to HTMCS0 index 128
+                           PPDU Type HT_MF
+                           CMD: [mp_plcp_datappdu=%d]
+                           PLCP (PPDU Type):
+                           2:HT_MF
+                           3:HT_GF
+                           4:VHT
+                           5:HE_SU
+                           6:HE_ER_SU
+                           7:HE_MU
+                           8:HE_TB
+                           
+                           wlan0    mp_txpower:Set power dbm :15.0
+                           Path:0 PwrAGC:99
+                           Path:1 PwrAGC:99
+                           
+                           wlan0    mp_ctx:Pkt Interval = 100
+                           wlan0    mp_ctx:
+                           Start continuous DA=ffffffffffff len=1500 count=0
+                           
+                           TT>
+[14:29:46:066] ============> Debut Analyse powermetter
+[14:29:46:086] ====================== Détail Mesures ==================================
+[14:29:46:096] ------------> Mesure 2G Antenne 0 = 13.827139
+[14:29:46:096] ------------> Mesure 2G Sans offset = -19.172861
+[14:29:46:096] ------------> Offset appliqué = 33
+[14:29:46:096] ========================================================================
+
+[14:29:46:096] rtwpriv wlan0 mp_ctx stop;rtwpriv wlan0 mp_channel 44;rtwpriv wlan0 mp_bandwidth 40M=0;rtwpriv wlan0 mp_ant_tx 1;rtwpriv wlan0 mp_rate HTMCS0;rtwpriv wlan0 mp_txpower dbm=15;rtwpriv wlan0 mp_ctx pktinterval=100;rtwpriv wlan0 mp_ctx background,pkt;
+[14:29:47:140] rtwpriv wlan0 mp_ctx stop;rtwpriv wlan0 mp_channel 44;rtwpriv wlan0 mp_bandw
+                           idth 40M=0;rtwpriv wlan0 mp_ant_tx 1;rtwpriv wlan0 mp_rate HTMCS0;rtwpriv wlan0 
+                           mp_txpower dbm=15;rtwpriv wlan0 mp_ctx pktinterval=100;rtwpriv wlan0 mp_ctx back
+                           ground,pkt;
+                           wlan0    mp_ctx:Stop continuous Tx
+                           wlan0    mp_channel:Change channel 44 to channel 44
+                           wlan0    mp_bandwidth:Change BW 0 to BW 0
+                           
+                           wlan0    mp_ant_tx:switch Tx antenna to 1
+                           read pwr dbm:10.50
+                           wlan0    mp_rate:Set data rate to HTMCS0 index 128
+                           PPDU Type HT_MF
+                           CMD: [mp_plcp_datappdu=%d]
+                           PLCP (PPDU Type):
+                           2:HT_MF
+                           3:HT_GF
+                           4:VHT
+                           5:HE_SU
+                           6:HE_ER_SU
+                           7:HE_MU
+                           8:HE_TB
+                           
+                           wlan0    mp_txpower:Set power dbm :15.0
+                           Path:0 PwrAGC:99
+                           Path:1 PwrAGC:99
+                           
+                           wlan0    mp_ctx:Pkt Interval = 100
+                           wlan0    mp_ctx:
+                           Start continuous DA=ffffffffffff len=1500 count=0
+                           
+                           TT>
+[14:29:49:145] ============> Debut Analyse powermetter
+[14:29:49:165] ====================== Détail Mesures ==================================
+[14:29:49:165] ------------> Mesure 2G Antenne 1 = 13.960460
+[14:29:49:175] ------------> Mesure 2G Sans offset = -19.039540
+[14:29:49:175] ------------> Offset appliqué = 33
+[14:29:49:175] ========================================================================
+
+[14:29:49:175] 
+[14:29:49:175] Récupération Mesures Wifi 2.4 Ghz OK
+[14:29:49:175] ===================> Configuration Wifi  5 Ghz <==========================================
+
+[14:29:49:185] =====> Configuration Wifi  5 Ghz
+[14:29:49:185] rtwpriv wlan0 mp_start
+[14:29:49:699] rtwpriv wlan0 mp_start
+                           wlan0    mp_start:mp_start ok
+[14:29:49:699] 
+[14:29:49:709] Configuration Wifi  5 Ghz OK
+[14:29:49:709] ===================> Récuparation Mesures Wifi 5 Ghz <====================================
+
+[14:29:49:709] =====> Récuparation Mesures Wifi 5 Ghz
+[14:29:49:709] rtwpriv wlan0 mp_ctx stop;rtwpriv wlan0 mp_channel 44;rtwpriv wlan0 mp_bandwidth 40M=0;rtwpriv wlan0 mp_ant_tx 0;rtwpriv wlan0 mp_rate HTMCS0;rtwpriv wlan0 mp_txpower dbm=15;rtwpriv wlan0 mp_ctx pktinterval=100;rtwpriv wlan0 mp_ctx background,pkt;
+[14:29:50:763] rtwpriv wlan0 mp_ctx stop;rtwpriv wlan0 mp_channel 44;rtwpriv wlan0 mp_bandw
+                           idth 40M=0;rtwpriv wlan0 mp_ant_tx 0;rtwpriv wlan0 mp_rate HTMCS0;rtwpriv wlan0 
+                           mp_txpower dbm=15;rtwpriv wlan0 mp_ctx pktinterval=100;rtwpriv wlan0 mp_ctx back
+                           ground,pkt;
+                           wlan0    mp_ctx:Stop continuous Tx
+                           wlan0    mp_channel:Change channel 44 to channel 44
+                           wlan0    mp_bandwidth:Change BW 0 to BW 0
+                           
+                           wlan0    mp_ant_tx:switch Tx antenna to 0
+                           read pwr dbm:10.50
+                           wlan0    mp_rate:Set data rate to HTMCS0 index 128
+                           PPDU Type HT_MF
+                           CMD: [mp_plcp_datappdu=%d]
+                           PLCP (PPDU Type):
+                           2:HT_MF
+                           3:HT_GF
+                           4:VHT
+                           5:HE_SU
+                           6:HE_ER_SU
+                           7:HE_MU
+                           8:HE_TB
+                           
+                           wlan0    mp_txpower:Set power dbm :15.0
+                           Path:0 PwrAGC:99
+                           Path:1 PwrAGC:99
+                           
+                           wlan0    mp_ctx:Pkt Interval = 100
+                           wlan0    mp_ctx:
+                           Start continuous DA=ffffffffffff len=1500 count=0
+                           
+                           TT>
+[14:29:52:766] ============> Debut Analyse powermetter
+[14:29:52:786] ====================== Détail Mesures ==================================
+[14:29:52:786] ------------> Mesure 5G Antenne 0 = 12.855062
+[14:29:52:796] ------------> Mesure 5G Sans offset = -19.144938
+[14:29:52:796] ------------> Offset appliqué = 32
+[14:29:52:796] ========================================================================
+
+[14:29:52:796] rtwpriv wlan0 mp_ctx stop;rtwpriv wlan0 mp_channel 44;rtwpriv wlan0 mp_bandwidth 40M=0;rtwpriv wlan0 mp_ant_tx 1;rtwpriv wlan0 mp_rate HTMCS0;rtwpriv wlan0 mp_txpower dbm=15;rtwpriv wlan0 mp_ctx pktinterval=100;rtwpriv wlan0 mp_ctx background,pkt;
+[14:29:53:841] rtwpriv wlan0 mp_ctx stop;rtwpriv wlan0 mp_channel 44;rtwpriv wlan0 mp_bandw
+                           idth 40M=0;rtwpriv wlan0 mp_ant_tx 1;rtwpriv wlan0 mp_rate HTMCS0;rtwpriv wlan0 
+                           mp_txpower dbm=15;rtwpriv wlan0 mp_ctx pktinterval=100;rtwpriv wlan0 mp_ctx back
+                           ground,pkt;
+                           wlan0    mp_ctx:Stop continuous Tx
+                           wlan0    mp_channel:Change channel 44 to channel 44
+                           wlan0    mp_bandwidth:Change BW 0 to BW 0
+                           
+                           wlan0    mp_ant_tx:switch Tx antenna to 1
+                           read pwr dbm:10.50
+                           wlan0    mp_rate:Set data rate to HTMCS0 index 128
+                           PPDU Type HT_MF
+                           CMD: [mp_plcp_datappdu=%d]
+                           PLCP (PPDU Type):
+                           2:HT_MF
+                           3:HT_GF
+                           4:VHT
+                           5:HE_SU
+                           6:HE_ER_SU
+                           7:HE_MU
+                           8:HE_TB
+                           
+                           wlan0    mp_txpower:Set power dbm :15.0
+                           Path:0 PwrAGC:99
+                           Path:1 PwrAGC:99
+                           
+                           wlan0    mp_ctx:Pkt Interval = 100
+                           wlan0    mp_ctx:
+                           Start continuous DA=ffffffffffff len=1500 count=0
+                           
+                           TT>
+[14:29:55:845] ============> Debut Analyse powermetter
+[14:29:55:865] ====================== Détail Mesures ==================================
+[14:29:55:865] ------------> Mesure 5G Antenne 1 = 12.825147
+[14:29:55:875] ------------> Mesure 5G Sans offset = -19.174853
+[14:29:55:875] ------------> Offset appliqué = 32
+[14:29:55:875] ========================================================================
+
+[14:29:55:875] 
+[14:29:55:875] Récupération Mesures Wifi 5 Ghz OK
+[14:29:55:875] ===================> Configuration BT <===================================================
+
+[14:29:55:885] =====> Configuration Wifi BT
+[14:29:55:885] rtwpriv wlan0 mp_start
+[14:29:56:389] rtwpriv wlan0 mp_start
+                           wlan0    mp_start:mp_start ok
+                           EFUSE:HW_LOG_EFUSE
+                           
+                           TT>
+[14:29:56:389] rtwpriv wlan0 mp_btc_path bt
+[14:29:56:902] rtwpriv wlan0 mp_btc_path bt
+                           wlan0    mp_btc_path:set BTC Path BT
+                           TT>
+[14:29:56:902] rtlbtmp
+[14:29:57:415] rtlbtmp
+                           :::::::::::::::::::::::::::::::::::::::::::::::::
+                           :::::::: Bluetooth MP Test Tool Starting 2024.05.9 ::::::::
+                           >
+[14:29:57:415] enable uart:/dev/ttyS2
+[14:30:04:400] enable uart:/dev/ttyS2
+                           > > > enable[Success:0
+[14:30:14:905] ]
+                           
+[14:30:14:905] 
+[14:30:14:915] Configuration BT OK
+[14:30:14:915] ===================> Récuparation Mesures BT <============================================
+
+[14:30:14:915] =====> Récuparation Mesures BT
+[14:30:14:915] bt_mp_SetParam 1,0x00;2,0x00;3,0x07;4,0x00;6,0x7F;7,0x00;11,0x0000009e8b33
+[14:30:15:429] bt_mp_SetParam 1,0x00;2,0x00;3,0x07;4,0x00;6,0x7F;7,0x00;11,0x0000009e8b33
+                           bt_mp_SetParam[Success:0]
+                           >
+[14:30:15:429] bt_mp_Exec 30
+[14:30:15:943] bt_mp_Exec 30
+                           bt_mp_Exec[Success:0]
+                           >
+[14:30:18:942] ============> Debut Analyse powermetter
+[14:30:18:972] ====================== Détail Mesures ==================================
+[14:30:18:972] ------------> Mesure BT Antenne 0 = 3.981725
+[14:30:18:972] ------------> Mesure BT Sans offset = -19.018275
+[14:30:18:972] ------------> Offset appliqué = 23
+[14:30:18:982] ========================================================================
+
+[14:30:18:982] 
+[14:30:18:982] Récupération Mesures BT OK
+[14:30:18:982] bt_mp_Exec 31
+[14:30:19:495] bt_mp_Exec 31
+                           bt_mp_Exec[Success:0]
+                           >
+[14:30:19:495] quit
+[14:30:20:010] quit
+                           TT>
+[14:30:20:010] FT_FUSE_ROOTCERT_HASH
+[14:30:20:525] FT_FUSE_ROOTCERT_HASH
+                           [SAGEMTESTS] Hardware ID in flash and dtb match (4247). ID=M253_VFPT
+                           [SAGEMTESTS] Getting Checkburn status
+                           [SAGEMTESTS] result of dgpk1 check: notwrite. Fusing the stage1 objects
+                           [SAGEMTESTS] HASH_NORMAL_DEVICE_ROOTCERT locked
+                           [SAGEMTESTS] HASH_DFU_DEVICE_ROOTCERT locked
+                           [SAGEMTESTS] => FT_FUSE_ROOTCERT_HASH - PASSED <= 
+                           TT>
+[14:30:20:525] 
+[14:30:20:534] Finalisation OK
+[14:30:20:534] ===================> TRACA BDD <==========================================================
+
+[14:30:20:534] Traca en cours
+[14:30:20:544] ==============> Assemblage des données GTW en Traçabilité
+
+[14:30:20:544] ==============> Enregistrement des Mesures en Traçabilité
+
+[14:30:20:544] --------> Appel Traça  : Log Parametric Data Tableau: Début <--------
+[14:30:20:624] --------> Appel Traça  : Log Parametric Data Tableau: Fin   <--------
+[14:30:20:624] --------> Appel Traça  : Complete : Début <--------
+[14:30:20:755] --------> Appel Traça  : Complete : Fin   <--------
+[14:30:20:755] --------> Appel Traça  : SNCIE - Start : Début <--------
+[14:30:20:835] --------> Appel Traça  : SNCIE - Start : Fin   <--------
+[14:30:20:845] --------> Appel Traça  : Complete : Début <--------
+[14:30:20:965] --------> Appel Traça  : Complete : Fin   <--------
+[14:30:20:965] 
+[14:30:20:965] Traçabilite OK
+[14:30:20:965] ===================> TEST BNFT OK  <======================================================
+
+[14:30:20:975] *** Passage Ok ***
+[14:30:20:975] ===================> Attente retrait Decodeur <===========================================
+
+[14:30:20:975] ====> Attente retrait Decodeur
+[14:30:20:975] ===================> FIN DE TEST <========================================================
+
+[14:30:20:985] ############ PASSAGE OK ###########
+
+[14:30:20:985] DUREE DU TEST : 51 secondes
+
+[14:30:20:985] SOFT VERSION : EZR-AVS27141 NFT_V1.4.1_0
+
+[14:30:20:985] <CIE>  Nom                                : CIE M253 VF-2 DIW253 Prod
+               <CIE>  Référence                          : 254133539
+               <CIE>  Indice                             : C01
+               <SFIN> Nom                                : CIE M253 VF-2 DIW253 Prod
+               <SFIN> Référence                          : 254133539
+               <SFIN> Indice                             : C01
+               
+[14:30:20:985] Sn SFIN                                   : 254133539CSC022525905852004
+               Sn CIE                                    : 12565260013344
+               
+[14:30:20:985] 
+[14:30:20:995] Mesure <MES_BNFT_PWR0_2G>                 : Mesures puissance antenne 0 2G - Status 0
+                                                           10.000000 dBm < ... < 20.000000 dBm
+                                                           13.827139 dBm
+               Mesure <MES_BNFT_PWR1_2G>                 : Mesures puissance antenne 1 2G - Status 0
+                                                           10.000000 dBm < ... < 20.000000 dBm
+                                                           13.960460 dBm
+               Mesure <MES_BNFT_PWR2_2G>                 : Mesures puissance antenne 2 2G - Status 2
+                                                           10.000000 dBm < ... < 20.000000 dBm
+               Mesure <MES_BNFT_PWR3_2G>                 : Mesures puissance antenne 3 2G - Status 2
+                                                           10.000000 dBm < ... < 20.000000 dBm
+               Mesure <MES_BNFT_PWR0_5G>                 : Mesures puissance antenne 0 5G - Status 0
+                                                           10.000000 dBm < ... < 20.000000 dBm
+                                                           12.855062 dBm
+               Mesure <MES_BNFT_PWR1_5G>                 : Mesures puissance antenne 1 5G - Status 0
+                                                           10.000000 dBm < ... < 20.000000 dBm
+                                                           12.825148 dBm
+               Mesure <MES_BNFT_PWR0_BT>                 : Mesures puissance antenne 0 BT - Status 0
+                                                           2.000000 dBm < ... < 10.000000 dBm
+                                                           3.981725 dBm
+               Mesure <MES_BNFT_Temps_Test>              : Temps de test NFT - Status 0
+                                                           0.000000 s < ... < 100.000000 s
+                                                           51.000000 s
+               Mesure <MES_BNFT_fLed1>                   : Mesure LED1 BNFT - Status 2
+                                                           40.000000  < ... < 255.000000 
+               Mesure <MES_BNFT_fLed2>                   : Mesure LED2 BNFT - Status 2
+                                                           40.000000  < ... < 255.000000 
+               Mesure <MES_BNFT_fLed_1_R>                : Mesure LED1 BNFT Red - Status 0
+                                                           30.000000  < ... < 105.000000 
+                                                           51.000000 
+                                                           Duree 4515 ms
+               Mesure <MES_BNFT_fLed_1_V>                : Mesure LED1 BNFT Vert - Status 0
+                                                           50.000000  < ... < 200.000000 
+                                                           123.000000 
+                                                           Duree 4515 ms
+               Mesure <MES_BNFT_fLed_1_B>                : Mesure LED1 BNFT Blue - Status 0
+                                                           60.000000  < ... < 105.000000 
+                                                           81.000000 
+                                                           Duree 4515 ms
+               Mesure <MES_BNFT_fLed_1_I>                : Mesure LED1 BNFT Intensite - Status 0
+                                                           100.000000  < ... < 5000.000000 
+                                                           1970.000000 
+                                                           Duree 4515 ms
+               Mesure <MES_BNFT_fLed_1_X>                : Mesure LED1 BNFT X - Status 0
+                                                           0.000000  < ... < 255.000000 
+                                                           0.328600 
+                                                           Duree 4515 ms
+               Mesure <MES_BNFT_fLed_1_Y>                : Mesure LED1 BNFT Y - Status 0
+                                                           0.000000  < ... < 255.000000 
+                                                           0.337100 
+                                                           Duree 4515 ms
+               Mesure <MES_BNFT_fLed_2_R>                : Mesure LED2 BNFT Red - Status 0
+                                                           200.000000  < ... < 256.000000 
+                                                           254.000000 
+                                                           Duree 9547 ms
+               Mesure <MES_BNFT_fLed_2_V>                : Mesure LED2 BNFT Vert - Status 0
+                                                           0.000000  < ... < 10.000000 
+                                                           1.000000 
+                                                           Duree 9547 ms
+               Mesure <MES_BNFT_fLed_2_B>                : Mesure LED2 BNFT blue - Status 0
+                                                           0.000000  < ... < 10.000000 
+                                                           Duree 9547 ms
+               Mesure <MES_BNFT_fLed_2_I>                : Mesure LED2 BNFT Intensite - Status 0
+                                                           100.000000  < ... < 5000.000000 
+                                                           1082.000000 
+                                                           Duree 9547 ms
+               Mesure <MES_BNFT_fLed_2_X>                : Mesure LED2 BNFT X - Status 0
+                                                           0.000000  < ... < 255.000000 
+                                                           0.706200 
+                                                           Duree 9547 ms
+               Mesure <MES_BNFT_fLed_2_Y>                : Mesure LED2 BNFT Y - Status 0
+                                                           0.000000  < ... < 255.000000 
+                                                           0.293500 
+                                                           Duree 9547 ms
+               
+[14:30:20:995] 
+[14:30:20:995] --------> Appel Traça  : Enregistrement Log : Début <--------
+[14:30:21:025] --------> Appel Traça  : Enregistrement Log : Fin   <--------

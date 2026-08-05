@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scooter Management</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+form input, form select, form button {
+    padding: 10px;
+    font-size: 16px;
+}
+
+form button {
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+table, th, td {
+    border: 1px solid #ccc;
+}
+
+th, td {
+    padding: 10px;
+}
+
+        </style>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <script>
+        <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyDkF-6ywDfq7nieWVweam1AQA4uaNCJmco",
+    authDomain: "gpsapp-23781.firebaseapp.com",
+    projectId: "gpsapp-23781",
+    storageBucket: "gpsapp-23781.firebasestorage.app",
+    messagingSenderId: "481679669725",
+    appId: "1:481679669725:web:e54894664296fb14e35e34",
+    measurementId: "G-1CFLRJGMNF"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+        </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Scooter Management</h1>
+
+        <form id="scooterForm">
+            <input type="text" id="user_id" placeholder="User ID" required>
+            <input type="number" id="scooter_number" placeholder="Scooter Number" required>
+            <input type="datetime-local" id="time" required>
+            <input type="number" id="price" placeholder="Price" required>
+            <select id="available">
+                <option value="1">Available</option>
+                <option value="0">Not Available</option>
+            </select>
+            <button type="submit">Add Scooter</button>
+        </form>
+
+        <h2>All Scooters</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Scooter Number</th>
+                    <th>Time</th>
+                    <th>Price</th>
+                    <th>Available</th>
+                </tr>
+            </thead>
+            <tbody id="scooterTable">
+                <!-- Data will appear here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Firebase configuration
+const firebaseConfig = {
+     apiKey: "AIzaSyDkF-6ywDfq7nieWVweam1AQA4uaNCJmco",
+  authDomain: "gpsapp-23781.firebaseapp.com",
+  projectId: "gpsapp-23781",
+  storageBucket: "gpsapp-23781.firebasestorage.app",
+  messagingSenderId: "481679669725",
+  appId: "1:481679669725:web:e54894664296fb14e35e34",
+  measurementId: "G-1CFLRJGMNF"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+
+// Form submit
+const scooterForm = document.getElementById("scooterForm");
+const scooterTable = document.getElementById("scooterTable");
+
+scooterForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const user_id = document.getElementById("user_id").value;
+    const scooter_number = document.getElementById("scooter_number").value;
+    const time = document.getElementById("time").value;
+    const price = document.getElementById("price").value;
+    const available = document.getElementById("available").value;
+
+    const newScooterRef = database.ref("scooters").push();
+    newScooterRef.set({
+        user_id,
+        scooter_number,
+        time,
+        price,
+        available
+    });
+
+    scooterForm.reset();
+});
+
+// Listen for data changes
+database.ref("scooters").on("value", (snapshot) => {
+    scooterTable.innerHTML = "";
+    const scooters = snapshot.val();
+    for (let id in scooters) {
+        const scooter = scooters[id];
+        const row = `
+            <tr>
+                <td>${scooter.user_id}</td>
+                <td>${scooter.scooter_number}</td>
+                <td>${scooter.time}</td>
+                <td>${scooter.price}</td>
+                <td>${scooter.available == 1 ? "Yes" : "No"}</td>
+            </tr>
+        `;
+        scooterTable.innerHTML += row;
+    }
+});
+
+    </script>
+</body>
+</html>

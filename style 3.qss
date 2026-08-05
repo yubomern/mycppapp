@@ -1,0 +1,30 @@
+QWidget {
+    background-color: #f0f0f0;
+    font-size: 14px;
+    font-family: Segoe UI, sans-serif;
+}
+
+QPushButton {
+    background-color: #0078d7;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+}
+
+QPushButton:hover {
+    background-color: #005a9e;
+}
+
+QTableWidget {
+    border: 1px solid #ccc;
+    background-color: white;
+    gridline-color: #ccc;
+}
+
+QHeaderView::section {
+    background-color: #0078d7;
+    color: white;
+    padding: 4px;
+    border: none;
+}

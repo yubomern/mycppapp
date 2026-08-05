@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Scooter App</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+<h1>Scooter App</h1>
+
+<div id="map" style="height:500px"></div>
+
+<script>
+  const map = L.map('map').setView([36.8, 10.2], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+  async function trackScooter(scooterId){
+      const res = await fetch(`/track/${scooterId}`);
+      const data = await res.json();
+      L.marker([data.lat, data.lng]).addTo(map).bindPopup(scooterId).openPopup();
+  }
+
+  trackScooter('scooter_1'); // example
+</script>
+</body>
+</html>

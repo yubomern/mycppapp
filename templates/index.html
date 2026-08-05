@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Scooter Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1>Scooter Rentals</h1>
+
+<div id="scooters"></div>
+
+<h3>Add Scooter (Admin)</h3>
+<input type="text" id="scooter_id" placeholder="Scooter ID">
+<input type="number" id="price" placeholder="Price per 15min">
+<button onclick="addScooter()">Add</button>
+
+<script src="/static/script.js"></script>
+<script>
+fetchScooters();
+</script>
+</body>
+</html>

@@ -34,7 +34,15 @@
     "functional": "cpp",
     "random": "cpp",
     "utility": "cpp",
-    "typeinfo": "cpp"
+    "typeinfo": "cpp",
+    "complex": "cpp",
+    "condition_variable": "cpp",
+    "cstdatomic": "cpp",
+    "bitset": "cpp",
+    "thread": "cpp",
+    "regex": "cpp",
+    "csignal": "cpp",
+    "cstring": "cpp"
   },
   "C_Cpp_Runner.cCompilerPath": "gcc",
   "C_Cpp_Runner.cppCompilerPath": "g++",
